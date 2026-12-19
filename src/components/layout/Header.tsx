@@ -1,34 +1,8 @@
 "use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight, Phone } from "lucide-react";
 import { useState } from "react";
-
-const navigation = [
-  ["Home", "/"], ["About", "/about"], ["Services", "/services"],
-  ["How It Works", "/how-it-works"], ["Gallery", "/gallery"], ["Contact", "/contact"],
-] as const;
-
-export default function Header() {
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
-        <Link href="/" aria-label="Fixigoz home">
-          <Image src="/assets/fixigoz-logo.webp" alt="Fixigoz — Get It Done" width={180} height={90} priority className="h-14 w-auto object-contain" />
-        </Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
-          {navigation.map(([name, href]) => <Link key={href} href={href} className="text-sm font-semibold text-slate-700 transition hover:text-blue-700">{name}</Link>)}
-        </nav>
-        <div className="flex items-center gap-3">
-          <Link href="/contact" className="hidden rounded-full bg-[#123a91] px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800 sm:inline-flex">Get a quote ↗</Link>
-          <button type="button" className="rounded-lg border border-slate-200 p-2 text-slate-800 lg:hidden" onClick={() => setOpen(v => !v)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav">{open ? <X size={22}/> : <Menu size={22}/>}</button>
-        </div>
-      </div>
-      {open && <nav id="mobile-nav" aria-label="Mobile navigation" className="grid gap-1 border-t border-slate-100 bg-white px-5 py-3 lg:hidden">
-        {navigation.map(([name, href]) => <Link key={href} href={href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">{name}</Link>)}
-      </nav>}
-    </header>
-  );
-}
+const links=[["Home","/"],["About","/about"],["Services","/services"],["How it works","/how-it-works"],["Gallery","/gallery"],["Contact","/contact"]] as const;
+const serviceLinks=[["Printing & Stationery","/services/printing"],["Corporate & Personal Gifting","/services/gifting"],["Flower Jewellery","/services/flower-jewellery"],["Event Decoration","/services/event-decoration"],["Digital Marketing","/services/digital-marketing"],["Landscaping","/services/landscaping"]] as const;
+export default function Header(){const [open,setOpen]=useState(false);return <><div className="bg-[#101d39] px-5 py-2 text-center text-[10px] font-semibold tracking-wide text-blue-100 sm:text-xs"><span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-green-400"/>One trusted partner. Many ways to get it done.<a href="https://wa.me/919921216238" target="_blank" rel="noopener noreferrer" className="ml-3 font-extrabold text-amber-300 hover:text-white">Let’s talk ↗</a></div><header className="site-header-shadow sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-xl"><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5"><Link href="/" aria-label="Fixigoz home" onClick={()=>setOpen(false)}><Image src="/assets/fixigoz-logo.webp" alt="Fixigoz — Get It Done" width={180} height={90} priority className="h-14 w-auto object-contain"/></Link><nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">{links.map(([label,href])=>label==="Services"?<div key={href} className="group relative py-5"><Link href={href} className="flex items-center gap-1 text-xs font-extrabold text-slate-700 transition hover:text-[#1748a5]">Services <ChevronDown size={14}/></Link><div className="invisible absolute left-1/2 top-[85%] w-64 -translate-x-1/2 translate-y-2 rounded-2xl border border-slate-100 bg-white p-2 opacity-0 shadow-2xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">{serviceLinks.map(([n,u])=><Link key={u} href={u} className="block rounded-xl px-4 py-3 text-xs font-bold text-slate-600 hover:bg-blue-50 hover:text-[#1748a5]">{n}</Link>)}</div></div>:<Link key={href} href={href} className="text-xs font-extrabold text-slate-700 transition hover:text-[#1748a5]">{label}</Link>)}</nav><div className="flex items-center gap-3"><a href="tel:+919921216238" className="hidden items-center gap-2 text-xs font-extrabold text-slate-600 xl:flex"><Phone size={14} className="text-green-600"/> +91 99212 16238</a><Link href="/contact" className="hidden items-center gap-2 rounded-full bg-[#123a91] px-5 py-3 text-xs font-black text-white transition hover:bg-blue-800 sm:inline-flex">Get a quote <ArrowUpRight size={15}/></Link><button type="button" className="rounded-xl border border-slate-200 p-2 text-slate-800 lg:hidden" onClick={()=>setOpen(v=>!v)} aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="mobile-nav">{open?<X size={21}/>:<Menu size={21}/>}</button></div></div>{open&&<nav id="mobile-nav" aria-label="Mobile navigation" className="grid gap-1 border-t border-slate-100 bg-white px-5 py-3 lg:hidden">{links.map(([n,u])=><Link key={u} href={u} onClick={()=>setOpen(false)} className="rounded-xl px-3 py-3 text-sm font-bold text-slate-700 hover:bg-blue-50">{n}</Link>)}<div className="border-t border-slate-100 pt-2"><p className="px-3 py-2 text-[10px] font-black uppercase tracking-widest text-slate-400">Our services</p>{serviceLinks.map(([n,u])=><Link key={u} href={u} onClick={()=>setOpen(false)} className="block rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-blue-50">{n}</Link>)}</div><a href="tel:+919921216238" className="mt-2 rounded-xl bg-green-50 px-3 py-3 text-sm font-extrabold text-green-800">Call +91 99212 16238</a></nav>}</header></>}
