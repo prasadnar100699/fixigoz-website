@@ -33,7 +33,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-gray-800 px-6 py-5 text-center text-sm text-gray-400">
-        © {new Date().getFullYear()} Fixigoz. All rights reserved.
+        © 2026 Fixigoz India Pvt. Ltd. All rights reserved.
       </div>
     </footer>
   );
