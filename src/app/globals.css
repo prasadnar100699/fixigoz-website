@@ -1,9 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
-
-:root { color-scheme: light; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: #fff; color: #172033; font-family: Arial, Helvetica, sans-serif; }
-a { text-underline-offset: 4px; }
-button { cursor: pointer; }
-::selection { background: #f4b900; color: #172033; }
+:root{color-scheme:light;--brand:#123a91;--brand-bright:#1748a5;--ink:#101d39;--muted:#647187}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}a{text-underline-offset:4px}button{cursor:pointer}::selection{background:#f4c542;color:#102044}
+.hero-grid{background-image:linear-gradient(rgba(18,58,145,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(18,58,145,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.hero-collage:before{content:"";position:absolute;inset:10% 0 0 8%;border:1px solid #123a911a;border-radius:48%;transform:rotate(-18deg) scaleX(.78)}.hero-collage:after{content:"";position:absolute;z-index:-1;right:2%;bottom:0;width:65%;height:65%;border-radius:50%;background:#e2ebff;filter:blur(1px)}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#13834c;font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.eyebrow:before{content:"";width:23px;height:2px;background:#e8b72e}
+.section-heading{font-family:'Manrope','DM Sans',sans-serif;font-size:clamp(2.25rem,4.4vw,3.5rem);font-weight:900;line-height:1.08;letter-spacing:-.055em;color:#101d39}.service-tile{isolation:isolate}.service-glow{z-index:-1}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
