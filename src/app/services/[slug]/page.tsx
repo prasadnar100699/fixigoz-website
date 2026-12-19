@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { services } from "@/lib/services";
+type Props = { params: Promise<{slug:string}> };
+export function generateStaticParams() { return services.map(s => ({slug:s.slug})); }
+export async function generateMetadata({params}:Props):Promise<Metadata> { const {slug}=await params; const service=services.find(s=>s.slug===slug); if(!service)return {}; return {title:service.name,description:service.description,alternates:{canonical:`/services/${service.slug}`},openGraph:{images:["/assets/fixigoz-logo.webp"]}}; }
+export default async function ServiceDetail({params}:Props) { const {slug}=await params; const service=services.find(s=>s.slug===slug); if(!service)notFound(); return <>
+ <section className="bg-[#f4f7fc] px-6 py-16"><div className="mx-auto max-w-7xl"><p className="text-sm text-slate-500"><Link href="/">Home</Link> / <Link href="/services">Services</Link> / {service.name}</p><div className="mt-12 max-w-3xl"><span className="inline-grid h-14 w-14 place-items-center rounded-2xl bg-blue-800 text-2xl text-white">{service.icon}</span><h1 className="mt-6 text-5xl font-black tracking-tight sm:text-6xl">{service.name}</h1><p className="mt-5 text-lg leading-8 text-slate-600">{service.description}</p><Link href={`/contact?service=${service.slug}`} className="mt-8 inline-flex rounded-full bg-[#123a91] px-7 py-4 text-sm font-bold text-white">Enquire about this service ↗</Link></div></div></section>
+ <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[.8fr_1.2fr]"><div><p className="text-xs font-black uppercase tracking-[.2em] text-green-700">What we can help with</p><h2 className="mt-3 text-4xl font-black">Options shaped around your brief.</h2><p className="mt-5 leading-8 text-slate-600">Share the details, preferred style, quantity or scale, and target timeline. We can discuss suitable options based on your requirements.</p></div><div className="grid gap-3 sm:grid-cols-2">{service.offerings.map(item=><div key={item} className="rounded-xl border border-slate-200 bg-white p-5 text-sm font-bold text-slate-800"><span className="mr-2 text-green-700">✓</span>{item}</div>)}</div></section>
+ </>; }
