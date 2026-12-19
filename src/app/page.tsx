@@ -1,43 +1,45 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, ArrowRight, Sparkles, BadgeCheck, Clock3, HeartHandshake, Layers3, MessageCircle, CheckCircle2 } from "lucide-react";
+import { services } from "@/lib/services";
+import FAQ from "@/components/sections/FAQ";
+
+const photos = [
+  ["Thoughtful gifting","https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85"],
+  ["Beautiful celebrations","https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85"],
+  ["Floral details","https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85"],
+  ["Green spaces","https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=85"]
+];
 
 export default function HomePage() {
-  return (
-    <>
-      <section className="bg-gray-50 px-6 py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-
-            <span className="font-semibold text-blue-600">
-              Welcome to Fixigoz
-            </span>
-
-            <h1 className="mt-5 text-4xl font-bold leading-tight md:text-6xl">
-              Professional Services You Can Trust
-            </h1>
-
-            <p className="mt-6 text-lg leading-8 text-gray-600">
-              Discover our services and find the right solution for your needs.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href="/services"
-                className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white"
-              >
-                Explore Services
-              </Link>
-
-              <Link
-                href="/contact"
-                className="rounded-lg border border-gray-300 px-6 py-3 font-semibold"
-              >
-                Contact Us
-              </Link>
-            </div>
-
-          </div>
+  return <>
+    <section className="relative isolate overflow-hidden bg-[#f5f7fb]">
+      <div className="hero-grid absolute inset-0 -z-10 opacity-70"/>
+      <div className="mx-auto grid min-h-[680px] max-w-7xl items-center gap-8 px-6 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+        <div className="relative z-10">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/90 px-4 py-2 text-xs font-extrabold uppercase tracking-[.13em] text-[#123a91] shadow-sm"><span className="h-2 w-2 rounded-full bg-green-500"/> Your ideas, thoughtfully delivered</div>
+          <h1 className="mt-7 max-w-3xl text-5xl font-black leading-[1.04] tracking-[-.055em] text-[#101d39] sm:text-6xl lg:text-[72px]">One partner.<br/><span className="text-[#1748a5]">Many ways</span> to<br/>get it done.</h1>
+          <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">From standout print and thoughtful gifting to beautiful celebrations, digital growth and greener spaces — Fixigoz brings your ideas together under one roof.</p>
+          <div className="mt-9 flex flex-wrap gap-3"><Link href="/contact" className="inline-flex items-center gap-3 rounded-full bg-[#123a91] px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-900/15 transition hover:-translate-y-0.5 hover:bg-blue-800">Tell us what you need <ArrowUpRight size={17}/></Link><Link href="/services" className="inline-flex items-center gap-3 rounded-full border border-slate-300 bg-white px-7 py-4 text-sm font-extrabold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50">Explore services <ArrowRight size={17}/></Link></div>
+          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-slate-200 pt-6 text-xs font-bold text-slate-600"><span className="flex items-center gap-2"><BadgeCheck size={17} className="text-green-600"/> One point of contact</span><span className="flex items-center gap-2"><HeartHandshake size={17} className="text-green-600"/> Personalised approach</span><span className="flex items-center gap-2"><MessageCircle size={17} className="text-green-600"/> Clear communication</span></div>
         </div>
-      </section>
-    </>
-  );
+        <div className="hero-collage relative mx-auto h-[470px] w-full max-w-[570px] sm:h-[560px]">
+          <div className="absolute left-[8%] top-[4%] h-[75%] w-[69%] overflow-hidden rounded-[34px] shadow-2xl shadow-blue-950/15"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1100&q=90" alt="Elegant event styling inspiration" className="h-full w-full object-cover"/></div>
+          <div className="absolute bottom-[3%] right-[1%] h-[48%] w-[48%] overflow-hidden rounded-[28px] border-[7px] border-white shadow-xl"><img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85" alt="Curated gift presentation" className="h-full w-full object-cover"/></div>
+          <div className="absolute bottom-[12%] left-0 rounded-2xl border border-white/80 bg-white/95 p-4 shadow-xl backdrop-blur"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-amber-100 text-amber-700"><Sparkles size={20}/></span><div><p className="text-xs font-extrabold text-slate-900">Ideas into action</p><p className="mt-1 text-[10px] text-slate-500">A service partner for every occasion</p></div></div></div>
+          <div className="absolute right-[2%] top-[1%] grid h-24 w-24 place-items-center rounded-full bg-[#123a91] p-3 text-center text-xs font-black leading-4 text-white shadow-lg ring-8 ring-white/70">GET IT<br/>DONE <span className="text-amber-300">↗</span></div>
+        </div>
+      </div>
+    </section>
+    <section className="border-y border-slate-200 bg-white"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-7"><p className="text-xs font-black uppercase tracking-[.18em] text-slate-400">A flexible partner for</p>{["Businesses","Celebrations","Everyday spaces","Big ideas"].map((x,i)=><span key={x} className="flex items-center gap-2 text-sm font-extrabold text-slate-700"><span className="text-green-600">{["✳","◇","❋","↗"][i]}</span>{x}</span>)}</div></section>
+    <section className="mx-auto max-w-7xl px-6 py-24">
+      <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="eyebrow">What we do</p><h2 className="section-heading mt-4 max-w-2xl">Different needs. <span className="text-[#1748a5]">One thoughtful approach.</span></h2></div><p className="max-w-md text-sm leading-7 text-slate-600">Whether you’re building a brand, planning a special day or refreshing a space, find the support you need to move forward.</p></div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map((s,i)=><Link key={s.slug} href={`/services/${s.slug}`} className="service-tile group relative min-h-[275px] overflow-hidden rounded-[25px] border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl"><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-2xl text-[#1748a5]">{s.icon}</span><span className="text-xs font-black tracking-widest text-slate-300">0{i+1}</span></div><h3 className="mt-7 text-xl font-black tracking-tight text-slate-900">{s.name}</h3><p className="mt-3 max-w-sm text-sm leading-6 text-slate-600">{s.description}</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-black text-[#1748a5]">Discover service <ArrowUpRight size={15} className="transition group-hover:translate-x-1 group-hover:-translate-y-1"/></span><span className="service-glow absolute -bottom-16 -right-12 h-40 w-40 rounded-full bg-blue-50 transition group-hover:scale-150"/></Link>)}</div>
+    </section>
+    <section className="bg-[#f5f7fb] px-6 py-24"><div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[.95fr_1.05fr]"><div className="relative min-h-[440px]"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="Bright, thoughtfully arranged creative workspace" className="absolute inset-0 h-full w-[82%] rounded-[30px] object-cover"/><div className="absolute bottom-0 right-0 max-w-[245px] rounded-[24px] bg-[#123a91] p-6 text-white shadow-xl"><p className="text-xs font-bold uppercase tracking-widest text-blue-200">The Fixigoz way</p><p className="mt-3 text-2xl font-black leading-tight">Less juggling. More getting done.</p><span className="mt-4 block text-3xl text-amber-300">↗</span></div></div><div><p className="eyebrow">Why Fixigoz</p><h2 className="section-heading mt-4">A little more clarity at every step.</h2><p className="mt-5 text-sm leading-8 text-slate-600">We bring different service needs into one conversation. Start with an idea, share the details and work with a team that keeps the process approachable and the next steps clear.</p><div className="mt-8 grid gap-5 sm:grid-cols-2">{[[Layers3,"Multiple services","Bring connected requirements into one place."],[HeartHandshake,"People-first thinking","Options shaped around your needs and occasion."],[Clock3,"Clear next steps","Discuss scope, timelines and expectations upfront."],[CheckCircle2,"Practical coordination","Keep communication simple from enquiry onward."]].map(([Icon,title,desc])=><div key={title as string} className="flex gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-[#1748a5] shadow-sm"><Icon size={19}/></span><div><h3 className="text-sm font-extrabold">{title as string}</h3><p className="mt-1 text-xs leading-6 text-slate-600">{desc as string}</p></div></div>)}</div><Link href="/about" className="mt-9 inline-flex items-center gap-2 text-sm font-black text-[#1748a5]">Get to know us <ArrowUpRight size={17}/></Link></div></div></section>
+    <section className="mx-auto max-w-7xl px-6 py-24"><div className="mb-11 flex items-end justify-between gap-5"><div><p className="eyebrow">A little inspiration</p><h2 className="section-heading mt-4">See the possibilities.</h2></div><Link href="/gallery" className="hidden items-center gap-2 text-sm font-black text-[#1748a5] sm:inline-flex">Explore gallery <ArrowUpRight size={17}/></Link></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{photos.map(([title,url])=><div key={title} className="group relative h-[300px] overflow-hidden rounded-[24px] bg-slate-200"><img src={url} alt={title+" inspiration"} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110"/><div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"/><h3 className="absolute bottom-5 left-5 text-lg font-black text-white">{title}</h3></div>)}</div><p className="mt-4 text-xs text-slate-400">Illustrative imagery. Gallery photographs are visual references, not a representation of completed Fixigoz projects.</p></section>
+    <section className="bg-[#f5f7fb] px-6 py-24"><div className="mx-auto max-w-5xl"><div className="mb-10 text-center"><p className="eyebrow justify-center">Simple from the start</p><h2 className="section-heading mt-4">Here’s how we get moving.</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-600">A straightforward conversation, a shared plan and clear communication.</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[["01","Share your idea","Tell us what you’re looking to achieve."],["02","Talk it through","We clarify details and explore options."],["03","Agree the plan","Confirm scope, pricing and timelines."],["04","Make it happen","Move ahead with the agreed next steps."]].map(([n,t,d])=><div key={n} className="rounded-2xl border border-slate-200 bg-white p-6"><span className="text-3xl font-black text-amber-500">{n}</span><h3 className="mt-5 font-black">{t}</h3><p className="mt-2 text-xs leading-6 text-slate-600">{d}</p></div>)}</div><div className="mt-7 text-center"><Link href="/how-it-works" className="text-sm font-black text-[#1748a5]">See the full process ↗</Link></div></div></section>
+    <FAQ/>
+    <section className="mx-4 mb-20 overflow-hidden rounded-[30px] bg-[#123a91] px-7 py-16 text-white sm:mx-6 sm:px-12"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="text-xs font-black uppercase tracking-[.2em] text-amber-300">Let’s make it happen</p><h2 className="mt-4 max-w-2xl text-4xl font-black leading-tight sm:text-5xl">Have an idea? We’d love to hear it.</h2><p className="mt-4 max-w-xl text-sm leading-7 text-blue-100">Tell us a little about what you need. We’ll take the conversation from there.</p></div><div className="flex flex-wrap gap-3"><Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-7 py-4 text-sm font-black text-slate-950">Start an enquiry <ArrowUpRight size={17}/></Link><a href="https://wa.me/919921216238" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-4 text-sm font-bold text-white"><MessageCircle size={17}/> WhatsApp</a></div></div></section>
+  </>;
 }
