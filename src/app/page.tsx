@@ -27,7 +27,6 @@ export default function HomePage() {
           <div className="hero-photo-main absolute left-[8%] top-[4%] h-[75%] w-[69%] overflow-hidden rounded-[34px]"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1100&q=90" alt="Elegant event styling inspiration" className="h-full w-full object-cover"/></div>
           <div className="hero-photo-secondary absolute bottom-[3%] right-[1%] h-[48%] w-[48%] overflow-hidden rounded-[28px] border-[7px] border-white"><img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85" alt="Curated gift presentation" className="h-full w-full object-cover"/></div>
           <div className="hero-info-card absolute bottom-[12%] left-0 rounded-2xl border border-white/80 bg-white/95 p-4 backdrop-blur"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-amber-100 text-amber-700"><Sparkles size={20}/></span><div><p className="text-xs font-extrabold text-slate-900">Ideas into action</p><p className="mt-1 text-[10px] text-slate-500">A service partner for every occasion</p></div></div></div>
-          <div className="hero-sticker absolute right-[2%] top-[1%] grid h-20 w-20 place-items-center rounded-full bg-[#123a91] p-3 text-center text-xs font-black leading-4 text-white ring-8 ring-white/70">GET IT<br/>DONE <span className="text-amber-300">↗</span></div>
         </div>
       </div>
     </section>
