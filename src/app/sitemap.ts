@@ -1,24 +1,7 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://YOUR-DOMAIN.com";
-
+import { services } from "@/lib/services";
+const siteUrl = "https://www.fixigoz.com";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = [
-    "",
-    "/about",
-    "/services",
-    "/gallery",
-    "/contact",
-    "/how-it-works",
-    "/privacy-policy",
-    "/terms",
-  ];
-
-  return pages.map((page) => ({
-    url: `${siteUrl}${page}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: page === "" ? 1 : 0.7,
-  }));
+  const paths = ["", "/about", "/services", ...services.map(s => `/services/${s.slug}`), "/how-it-works", "/gallery", "/contact", "/privacy-policy", "/terms"];
+  return paths.map(path => ({ url: `${siteUrl}${path}`, changeFrequency: "monthly", priority: path === "" ? 1 : path.startsWith("/services/") ? 0.85 : 0.65 }));
 }
